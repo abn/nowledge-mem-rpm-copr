@@ -289,6 +289,10 @@ fi
 "/usr/lib/Nowledge Mem/_up_/rust-backend/.gitkeep"
 
 %changelog
+* Fri Dec 11 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+- chore: bump version to 0.10.136 (github-
+  actions[bot]@users.noreply.github.com)
+
 * Thu Dec 10 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com>
 - chore: bump version to 0.10.135 (github-
   actions[bot]@users.noreply.github.com)
