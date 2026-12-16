@@ -290,6 +290,10 @@ fi
 
 %changelog
 * Wed Dec 16 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+- chore: bump version to 0.10.140 (github-
+  actions[bot]@users.noreply.github.com)
+
+* Wed Dec 16 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com>
 - chore: bump version to 0.10.139 (github-
   actions[bot]@users.noreply.github.com)
 
