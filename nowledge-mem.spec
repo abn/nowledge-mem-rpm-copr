@@ -122,21 +122,13 @@ cp -a "usr/lib/Nowledge Mem" %{buildroot}/usr/lib/
 cp -a usr/share/applications/* %{buildroot}/usr/share/applications/ 2>/dev/null || true
 cp -a usr/share/icons/* %{buildroot}/usr/share/icons/ 2>/dev/null || true
 
-# Wrap the Tauri desktop binary so the WebKitGTK DMA-BUF workaround applies
-# transparently on every Fedora host (.desktop launcher, terminal, URI handler).
-# The wrapper only sets the variable as a default: an explicit non-empty value wins.
+# Keep the public entry point stable while the desktop app selects the renderer.
 if [ -f "%{buildroot}/usr/bin/nowledge-mem" ]; then
     mkdir -p "%{buildroot}/usr/libexec"
     mv "%{buildroot}/usr/bin/nowledge-mem" "%{buildroot}/usr/libexec/nowledge-mem"
     cat << 'EOF' > "%{buildroot}/usr/bin/nowledge-mem"
 #!/bin/sh
-# Transparent launcher for the Nowledge Mem desktop app.
-# Sets WEBKIT_DISABLE_DMABUF_RENDERER=1 as a default only, so the WebKitGTK
-# DMA-BUF renderer does not silently fail-and-fall-back when it misbehaves
-# (black screen + software-rendering CPU spike). An explicit non-empty value
-# is honored (e.g. =0 to opt back into DMA-BUF).
-: "${WEBKIT_DISABLE_DMABUF_RENDERER:=1}"
-export WEBKIT_DISABLE_DMABUF_RENDERER
+# Preserve the same WebKit environment as a direct autostart launch.
 exec /usr/libexec/nowledge-mem "$@"
 EOF
     chmod 755 "%{buildroot}/usr/bin/nowledge-mem"
