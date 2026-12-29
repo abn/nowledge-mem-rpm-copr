@@ -1,6 +1,6 @@
 Name:           nowledge-mem
 Version:        0.10.146
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Personal memory and context management system (Metapackage)
 
 License:        Proprietary
@@ -281,6 +281,12 @@ fi
 "/usr/lib/Nowledge Mem/_up_/rust-backend/.gitkeep"
 
 %changelog
+* Wed Dec 30 2026 Arun Babu Neelicattu <arun.neelicattu@gmail.com> 0.10.146-2
+- fix(cli): package the optional TUI only when present upstream
+  (weyl.gu@gmail.com)
+- fix(desktop): preserve WebKit renderer selection across launch paths
+  (weyl.gu@gmail.com)
+
 * Tue Dec 29 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com>
 - chore: bump version to 0.10.146 (github-
   actions[bot]@users.noreply.github.com)
