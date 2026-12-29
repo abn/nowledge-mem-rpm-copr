@@ -31,13 +31,12 @@ Meta-package for Nowledge Mem that installs the desktop GUI client (nowledge-mem
 CLI tools (nowledge-mem-cli), and local backend server (nowledge-mem-server).
 
 %package cli
-Summary:        Nowledge Mem CLI and TUI tools
+Summary:        Nowledge Mem command-line tools
 AutoReqProv:    no
 Provides:       nmem-cli = %{version}-%{release}
-Provides:       nmem-tui = %{version}-%{release}
 
 %description cli
-Command-line interface (nmem) and Terminal UI (nmem-tui) for Nowledge Mem.
+Command-line interface (nmem) for Nowledge Mem. Includes nmem-tui when shipped upstream.
 
 %package desktop
 Summary:        Nowledge Mem Desktop GUI client
@@ -143,8 +142,12 @@ fi
 if [ -f "%{buildroot}/usr/lib/Nowledge Mem/_up_/rust-backend/nmem" ]; then
     ln -sf "/usr/lib/Nowledge Mem/_up_/rust-backend/nmem" %{buildroot}/usr/bin/nmem
 fi
+# Keep nmem mandatory and include the optional TUI and its link together.
+echo /usr/bin/nmem > cli.files
 if [ -f "%{buildroot}/usr/lib/Nowledge Mem/_up_/rust-backend/nmem-tui" ]; then
     ln -sf "/usr/lib/Nowledge Mem/_up_/rust-backend/nmem-tui" %{buildroot}/usr/bin/nmem-tui
+    echo /usr/bin/nmem-tui >> cli.files
+    echo '"/usr/lib/Nowledge Mem/_up_/rust-backend/nmem-tui"' >> cli.files
 fi
 if [ -f "%{buildroot}/usr/lib/Nowledge Mem/_up_/rust-backend/browse-now" ]; then
     ln -sf "/usr/lib/Nowledge Mem/_up_/rust-backend/browse-now" %{buildroot}/usr/bin/browse-now
@@ -244,14 +247,11 @@ fi
 %files
 # Metapackage contains no files directly
 
-%files cli
-/usr/bin/nmem
-/usr/bin/nmem-tui
+%files cli -f cli.files
 %dir "/usr/lib/Nowledge Mem"
 %dir "/usr/lib/Nowledge Mem/_up_"
 %dir "/usr/lib/Nowledge Mem/_up_/rust-backend"
 "/usr/lib/Nowledge Mem/_up_/rust-backend/nmem"
-"/usr/lib/Nowledge Mem/_up_/rust-backend/nmem-tui"
 
 %files desktop
 /usr/bin/nowledge-mem
