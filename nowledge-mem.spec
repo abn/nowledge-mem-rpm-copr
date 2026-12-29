@@ -1,5 +1,5 @@
 Name:           nowledge-mem
-Version:        0.10.145
+Version:        0.10.146
 Release:        1%{?dist}
 Summary:        Personal memory and context management system (Metapackage)
 
