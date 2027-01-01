@@ -281,6 +281,10 @@ fi
 "/usr/lib/Nowledge Mem/_up_/rust-backend/.gitkeep"
 
 %changelog
+* Fri Jan 01 2027 github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+- chore: bump version to 0.10.147 (github-
+  actions[bot]@users.noreply.github.com)
+
 * Wed Dec 30 2026 Arun Babu Neelicattu <arun.neelicattu@gmail.com> 0.10.146-2
 - fix(cli): package the optional TUI only when present upstream
   (weyl.gu@gmail.com)
